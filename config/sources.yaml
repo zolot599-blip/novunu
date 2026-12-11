@@ -1,0 +1,104 @@
+max_age_hours: 28
+max_items_per_feed: 10
+max_items_per_region: 18
+language: "uk"
+
+regions:
+  - id: ukraine_and_eastern_europe
+    name: "Україна та Східна Європа"
+    sources:
+      - name: "Європейська правда"
+        url: "https://www.eurointegration.com.ua/rss/"
+      - name: "BBC Europe"
+        url: "https://feeds.bbci.co.uk/news/world/europe/rss.xml"
+      - name: "Google News UA"
+        url: "https://news.google.com/rss?hl=uk&gl=UA&ceid=UA:uk"
+
+  - id: europe
+    name: "Європа"
+    sources:
+      - name: "DW World"
+        url: "https://rss.dw.com/rdf/rss-en-all"
+      - name: "France 24"
+        url: "https://www.france24.com/en/rss"
+      - name: "The Guardian Europe"
+        url: "https://www.theguardian.com/world/europe-news/rss"
+
+  - id: north_america
+    name: "Північна Америка"
+    sources:
+      - name: "BBC US & Canada"
+        url: "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml"
+      - name: "NPR News"
+        url: "https://feeds.npr.org/1001/rss.xml"
+      - name: "The Guardian Americas"
+        url: "https://www.theguardian.com/world/americas/rss"
+
+  - id: latin_america
+    name: "Латинська Америка"
+    sources:
+      - name: "BBC Latin America"
+        url: "https://feeds.bbci.co.uk/news/world/latin_america/rss.xml"
+      - name: "MercoPress"
+        url: "https://en.mercopress.com/rss/"
+      - name: "Google News Latin America"
+        url: "https://news.google.com/rss/search?q=Latin+America+when:1d&hl=en-US&gl=US&ceid=US:en"
+
+  - id: asia
+    name: "Азія"
+    sources:
+      - name: "BBC Asia"
+        url: "https://feeds.bbci.co.uk/news/world/asia/rss.xml"
+      - name: "CNA Asia"
+        url: "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml&category=6511"
+      - name: "The Guardian Asia"
+        url: "https://www.theguardian.com/world/asia/rss"
+
+  - id: middle_east
+    name: "Близький Схід"
+    sources:
+      - name: "BBC Middle East"
+        url: "https://feeds.bbci.co.uk/news/world/middle_east/rss.xml"
+      - name: "Al Jazeera"
+        url: "https://www.aljazeera.com/xml/rss/all.xml"
+      - name: "The Guardian Middle East"
+        url: "https://www.theguardian.com/world/middleeast/rss"
+
+  - id: africa
+    name: "Африка"
+    sources:
+      - name: "BBC Africa"
+        url: "https://feeds.bbci.co.uk/news/world/africa/rss.xml"
+      - name: "AllAfrica"
+        url: "https://allafrica.com/tools/headlines/rdf/africa/headlines.rdf"
+      - name: "The Guardian Africa"
+        url: "https://www.theguardian.com/world/africa/rss"
+
+  - id: oceania
+    name: "Океанія"
+    sources:
+      - name: "BBC Australia"
+        url: "https://feeds.bbci.co.uk/news/world/australia/rss.xml"
+      - name: "ABC Australia"
+        url: "https://www.abc.net.au/news/feed/46182/rss.xml"
+      - name: "The Guardian Australia"
+        url: "https://www.theguardian.com/australia-news/rss"
+
+  - id: global_economy_science
+    name: "Світова економіка, технології та наука"
+    sources:
+      - name: "BBC World"
+        url: "https://feeds.bbci.co.uk/news/world/rss.xml"
+      - name: "BBC Business"
+        url: "https://feeds.bbci.co.uk/news/business/rss.xml"
+      - name: "BBC Science & Environment"
+        url: "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"
+
+# Як додати новини будь-якої конкретної країни через Google News RSS:
+# Скопіюйте потрібний рядок у секцію sources відповідного регіону (змініть коди hl, gl, ceid):
+#   - Польща:   { name: "Google News PL", url: "https://news.google.com/rss?hl=pl&gl=PL&ceid=PL:pl" }
+#   - Німеччина:{ name: "Google News DE", url: "https://news.google.com/rss?hl=de&gl=DE&ceid=DE:de" }
+#   - Франція:  { name: "Google News FR", url: "https://news.google.com/rss?hl=fr&gl=FR&ceid=FR:fr" }
+#   - Японія:   { name: "Google News JP", url: "https://news.google.com/rss?hl=ja&gl=JP&ceid=JP:ja" }
+#   - Індія:    { name: "Google News IN", url: "https://news.google.com/rss?hl=en-IN&gl=IN&ceid=IN:en" }
+#   - Бразилія: { name: "Google News BR", url: "https://news.google.com/rss?hl=pt-BR&gl=BR&ceid=BR:pt-419" }
