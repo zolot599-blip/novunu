@@ -1,0 +1,65 @@
+max_age_hours: 48
+max_items_per_feed: 8
+max_items_per_region: 14
+language: "uk"
+
+regions:
+  - id: us_mainstream
+    name: "США: мейнстрім та офіційна лінія"
+    sources:
+      - name: "Google News US — Ukraine"
+        url: "https://news.google.com/rss/search?q=Ukraine+when:1d&hl=en-US&gl=US&ceid=US:en"
+      - name: "US Press — Peace & Aid"
+        url: "https://news.google.com/rss/search?q=Ukraine+(ceasefire+OR+peace+OR+negotiations+OR+aid)+when:2d&hl=en-US&gl=US&ceid=US:en"
+      - name: "NYT / WaPo / Politico"
+        url: "https://news.google.com/rss/search?q=Ukraine+(site:nytimes.com+OR+site:washingtonpost.com+OR+site:politico.com)+when:2d&hl=en-US&gl=US&ceid=US:en"
+
+  - id: us_conservative_and_skeptics
+    name: "США: консервативний та скептичний погляд"
+    sources:
+      - name: "WSJ / Fox / National Review"
+        url: "https://news.google.com/rss/search?q=Ukraine+(site:wsj.com+OR+site:foxnews.com+OR+site:nationalreview.com+OR+site:theamericanconservative.com)+when:3d&hl=en-US&gl=US&ceid=US:en"
+      - name: "US Debate on Ukraine War"
+        url: "https://news.google.com/rss/search?q=Ukraine+(Trump+OR+Congress+OR+NATO)+(peace+OR+deal+OR+funding)+when:2d&hl=en-US&gl=US&ceid=US:en"
+
+  - id: europe
+    name: "Європа: Британія, Німеччина, Франція, Польща"
+    sources:
+      - name: "Google News UK — Ukraine"
+        url: "https://news.google.com/rss/search?q=Ukraine+when:1d&hl=en-GB&gl=GB&ceid=GB:en"
+      - name: "Google News DE — Ukraine"
+        url: "https://news.google.com/rss/search?q=Ukraine+when:1d&hl=de&gl=DE&ceid=DE:de"
+      - name: "Google News FR — Ukraine"
+        url: "https://news.google.com/rss/search?q=Ukraine+when:1d&hl=fr&gl=FR&ceid=FR:fr"
+      - name: "Google News PL — Ukraine"
+        url: "https://news.google.com/rss/search?q=Ukraina+when:1d&hl=pl&gl=PL&ceid=PL:pl"
+
+  - id: global_south_and_asia
+    name: "Азія, Близький Схід та Глобальний Південь"
+    sources:
+      - name: "Middle East — Al Jazeera / Arab News"
+        url: "https://news.google.com/rss/search?q=Ukraine+(site:aljazeera.com+OR+site:arabnews.com)+when:3d&hl=en-US&gl=US&ceid=US:en"
+      - name: "Google News India — Ukraine"
+        url: "https://news.google.com/rss/search?q=Ukraine+when:2d&hl=en-IN&gl=IN&ceid=IN:en"
+      - name: "East Asia — SCMP / Nikkei / CNA"
+        url: "https://news.google.com/rss/search?q=Ukraine+(site:scmp.com+OR+site:asia.nikkei.com+OR+site:channelnewsasia.com)+when:3d&hl=en-US&gl=US&ceid=US:en"
+      - name: "Latin America — Ukraine"
+        url: "https://news.google.com/rss/search?q=Ucrania+when:2d&hl=es-419&gl=MX&ceid=MX:es-419"
+
+  - id: diplomacy_and_moscow_view
+    name: "Переговори, сценарії миру та позиція РФ у міжнародних медіа"
+    sources:
+      - name: "Reuters / AP / FT / Economist"
+        url: "https://news.google.com/rss/search?q=Ukraine+(site:reuters.com+OR+site:apnews.com+OR+site:ft.com+OR+site:economist.com)+when:2d&hl=en-US&gl=US&ceid=US:en"
+      - name: "Kremlin / Moscow Stance (Intl Media)"
+        url: "https://news.google.com/rss/search?q=Ukraine+(Kremlin+OR+Moscow+OR+Putin)+(ceasefire+OR+talks+OR+peace+OR+demands)+when:2d&hl=en-US&gl=US&ceid=US:en"
+      - name: "Foreign Policy / Foreign Affairs"
+        url: "https://news.google.com/rss/search?q=Ukraine+(site:foreignpolicy.com+OR+site:foreignaffairs.com+OR+site:understandingwar.org)+when:4d&hl=en-US&gl=US&ceid=US:en"
+
+  - id: ukraine_local
+    name: "Український погляд"
+    sources:
+      - name: "Європейська правда"
+        url: "https://www.eurointegration.com.ua/rss/"
+      - name: "Google News UA — війна та переговори"
+        url: "https://news.google.com/rss/search?q=%D0%A3%D0%BA%D1%80%D0%B0%D1%97%D0%BD%D0%B0+(%D0%BF%D0%B5%D1%80%D0%B5%D0%B3%D0%BE%D0%B2%D0%BE%D1%80%D0%B8+OR+%D0%BC%D0%B8%D1%80+OR+%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B8%D1%80%27%D1%8F+OR+%D0%B4%D0%BE%D0%BF%D0%BE%D0%BC%D0%BE%D0%B3%D0%B0)+when:1d&hl=uk&gl=UA&ceid=UA:uk"
