@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
 import json
 import os
 from pathlib import Path
@@ -425,6 +426,22 @@ class FormatterAndMainTests(unittest.TestCase):
         self.assertGreater(len(chunks), 1)
         for chunk in chunks:
             self.assertLessEqual(len(chunk), 4000)
+            self._assert_balanced_html(chunk)
+
+    def _assert_balanced_html(self, snippet: str) -> None:
+        stack: list[str] = []
+
+        class Checker(HTMLParser):
+            def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+                stack.append(tag)
+
+            def handle_endtag(self, tag: str) -> None:
+                if not stack or stack[-1] != tag:
+                    raise AssertionError(f"Mismatched end tag </{tag}>; stack={stack}")
+                stack.pop()
+
+        Checker(convert_charrefs=False).feed(snippet)
+        self.assertEqual(stack, [], f"Unclosed tags {stack} in chunk: {snippet}")
 
     def test_end_to_end_main_dry_run(self) -> None:
         def fake_loader(source: FeedSource, region: RegionConfig) -> list[Article]:

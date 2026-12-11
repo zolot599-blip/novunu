@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
+from html.parser import HTMLParser
 import json
 from pathlib import Path
 import tempfile
@@ -14,8 +15,12 @@ from src.markets import (
     parse_metaculus_payload,
     parse_polymarket_payload,
 )
-from src.models import AppConfig, Article, FeedSource, RegionConfig
+from src.models import AppConfig, Article, FeedSource, RegionConfig, SourceRef
 from src.ukraine_digest import (
+    PeaceOutlook,
+    PerspectivePoint,
+    PerspectiveTopic,
+    UkraineDigestReport,
     build_ukraine_prompt,
     format_ukraine_telegram_messages,
     main as ukraine_main,
@@ -401,6 +406,60 @@ class UkraineDigestTests(unittest.TestCase):
             plain_txt = (out / "digest.txt").read_text(encoding="utf-8")
             self.assertIn("Перемир&#x27;я в Україні у 2026?", tg_txt)
             self.assertIn("Перемир'я в Україні у 2026?", plain_txt)
+
+    def test_telegram_chunking_keeps_tags_balanced_with_long_urls(self) -> None:
+        long_sources = [
+            SourceRef(
+                name=f"Google News Source {i}",
+                url=f"https://news.google.com/rss/articles/{'A' * 390}_{i}",
+            )
+            for i in range(12)
+        ]
+        report = UkraineDigestReport(
+            headline_summary="Огляд дня.",
+            world_perspectives=[
+                PerspectiveTopic(
+                    topic="Довга тема зіставлення",
+                    comparison="Детальне порівняння поглядів.",
+                    viewpoints=[
+                        PerspectivePoint(
+                            viewpoint="США та Європа",
+                            summary=("Дуже довгий аналітичний текст із багатьма деталями. " * 90).strip(),
+                            sources=long_sources,
+                        )
+                    ],
+                )
+            ],
+            peace_outlook=PeaceOutlook(
+                assessment=("Оцінка шансів на мирні переговори. " * 130).strip(),
+                optimistic_signals=["Сигнал 1"],
+                skeptical_signals=["Ризик 1"],
+                sources=long_sources,
+            ),
+            market_summary="Ринки активні.",
+            market_highlights=[],
+            key_developments=[],
+            model_used="gemini-3.8-flash",
+        )
+        chunks = format_ukraine_telegram_messages(report, "2026-12-11", max_length=4000)
+        self.assertGreater(len(chunks), 2)
+        for chunk in chunks:
+            self.assertLessEqual(len(chunk), 4000)
+            stack: list[str] = []
+
+            class Checker(HTMLParser):
+                def handle_starttag(
+                    self, tag: str, attrs: list[tuple[str, str | None]]
+                ) -> None:
+                    stack.append(tag)
+
+                def handle_endtag(self, tag: str) -> None:
+                    if not stack or stack[-1] != tag:
+                        raise AssertionError(f"Mismatched </{tag}>; stack={stack}")
+                    stack.pop()
+
+            Checker(convert_charrefs=False).feed(chunk)
+            self.assertEqual(stack, [], f"Unclosed tags {stack} in chunk: {chunk}")
 
 
 if __name__ == "__main__":
