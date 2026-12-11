@@ -1,8 +1,15 @@
 from __future__ import annotations
 
 import html
+import re
 
 from src.models import DigestReport, FetchStats, SourceRef
+
+_TG_TOKEN_RE = re.compile(
+    r"<a\b[^>]*>.*?</a>|<b>.*?</b>|<i>.*?</i>|\S+\s*|\s+",
+    re.DOTALL,
+)
+_ANY_TAG_RE = re.compile(r"<[^>]+>")
 
 
 def _is_safe_http_url(url: str) -> bool:
@@ -201,11 +208,11 @@ def format_email_text(report: DigestReport, date_str: str, stats: FetchStats) ->
     return "\n".join(lines) + "\n"
 
 
-def _format_tg_sources(sources: list[SourceRef]) -> str:
+def _format_tg_sources(sources: list[SourceRef], max_sources: int = 3) -> str:
     if not sources:
         return ""
     parts: list[str] = []
-    for src in sources:
+    for src in sources[:max_sources]:
         name = html.escape(src.name)
         if _is_safe_http_url(src.url):
             href = html.escape(src.url.strip(), quote=True)
@@ -213,6 +220,43 @@ def _format_tg_sources(sources: list[SourceRef]) -> str:
         else:
             parts.append(name)
     return ", ".join(parts)
+
+
+def _split_long_line_safely(line: str, max_length: int) -> list[str]:
+    """Split an oversized HTML line into <= max_length chunks without breaking tags."""
+    tokens = _TG_TOKEN_RE.findall(line)
+    chunks: list[str] = []
+    current = ""
+
+    for token in tokens:
+        if len(token) > max_length:
+            if current:
+                chunks.append(current.rstrip())
+                current = ""
+            plain = html.unescape(_ANY_TAG_RE.sub("", token))
+            step = max(1, max_length // 2)
+            idx = 0
+            while idx < len(plain):
+                piece = plain[idx : idx + max_length]
+                escaped = html.escape(piece)
+                while len(escaped) > max_length and len(piece) > 1:
+                    piece = piece[: max(1, len(piece) - max(1, step // 4))]
+                    escaped = html.escape(piece)
+                chunks.append(escaped)
+                idx += len(piece)
+            continue
+
+        candidate = f"{current}{token}" if current else token
+        if len(candidate) <= max_length:
+            current = candidate
+        else:
+            if current:
+                chunks.append(current.rstrip())
+            current = token.lstrip()
+
+    if current.strip():
+        chunks.append(current.rstrip())
+    return chunks
 
 
 def _split_oversized_block(block: str, max_length: int) -> list[str]:
@@ -225,8 +269,7 @@ def _split_oversized_block(block: str, max_length: int) -> list[str]:
             if current:
                 chunks.append(current)
                 current = ""
-            for i in range(0, len(line), max_length):
-                chunks.append(line[i : i + max_length])
+            chunks.extend(_split_long_line_safely(line, max_length))
             continue
         candidate = f"{current}\n{line}" if current else line
         if len(candidate) <= max_length:

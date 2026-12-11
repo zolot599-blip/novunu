@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 from src.config import load_config, load_env_file
 from src.fetcher import fetch_all_news
-from src.formatter import _is_safe_http_url, _split_oversized_block
+from src.formatter import _format_tg_sources, _is_safe_http_url, _split_oversized_block
 from src.markets import PredictionMarket, fetch_all_ukraine_markets
 from src.models import AppConfig, Article, DigestItem, FetchStats, SourceRef
 from src.notifier import save_preview, send_email, send_telegram
@@ -360,20 +360,6 @@ def summarize_ukraine_news(
         "All Gemini models failed to produce a valid Ukraine digest: "
         + " | ".join(errors)
     )
-
-
-def _format_tg_sources(sources: list[SourceRef]) -> str:
-    if not sources:
-        return ""
-    parts: list[str] = []
-    for src in sources:
-        name = html.escape(src.name)
-        if _is_safe_http_url(src.url):
-            href = html.escape(src.url.strip(), quote=True)
-            parts.append(f'<a href="{href}">{name}</a>')
-        else:
-            parts.append(name)
-    return ", ".join(parts)
 
 
 def format_ukraine_telegram_messages(
