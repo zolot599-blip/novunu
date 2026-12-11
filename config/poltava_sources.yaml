@@ -1,0 +1,45 @@
+max_age_hours: 30
+max_items_per_feed: 10
+max_items_per_region: 18
+language: "uk"
+
+regions:
+  - id: poltava_city
+    name: "Полтава: головні новини міста"
+    sources:
+      - name: "Google News — Полтава"
+        url: "https://news.google.com/rss/search?q=%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+when:1d&hl=uk&gl=UA&ceid=UA:uk"
+      - name: "Полтавщина / ЗМІСТ / Коло"
+        url: "https://news.google.com/rss/search?q=(site:poltava.to+OR+site:zmist.pl.ua+OR+site:kolo.news+OR+site:poltavawave.com.ua)+when:2d&hl=uk&gl=UA&ceid=UA:uk"
+      - name: "Суспільне Полтава"
+        url: "https://news.google.com/rss/search?q=site:suspilne.media/poltava+when:2d&hl=uk&gl=UA&ceid=UA:uk"
+
+  - id: poltava_oblast
+    name: "Полтавська область та громади"
+    sources:
+      - name: "Google News — Полтавщина"
+        url: "https://news.google.com/rss/search?q=(%22%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D1%81%D1%8C%D0%BA%D0%B0+%D0%BE%D0%B1%D0%BB%D0%B0%D1%81%D1%82%D1%8C%22+OR+%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D1%89%D0%B8%D0%BD%D0%B0)+when:1d&hl=uk&gl=UA&ceid=UA:uk"
+      - name: "Кременчуцький Телеграф"
+        url: "https://www.telegraf.in.ua/feed"
+      - name: "Кременчук, Миргород, Лубни, Горішні Плавні"
+        url: "https://news.google.com/rss/search?q=(%D0%9A%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D1%87%D1%83%D0%BA+OR+%D0%9C%D0%B8%D1%80%D0%B3%D0%BE%D1%80%D0%BE%D0%B4+OR+%D0%9B%D1%83%D0%B1%D0%BD%D0%B8+OR+%22%D0%93%D0%BE%D1%80%D1%96%D1%88%D0%BD%D1%96+%D0%9F%D0%BB%D0%B0%D0%B2%D0%BD%D1%96%22)+when:2d&hl=uk&gl=UA&ceid=UA:uk"
+
+  - id: safety_and_energy
+    name: "Безпека, енергетика та комунальні новини"
+    sources:
+      - name: "Безпека, ППО, ДСНС, ОВА"
+        url: "https://news.google.com/rss/search?q=(%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+OR+%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D1%89%D0%B8%D0%BD%D0%B0)+(%D0%BE%D0%B1%D1%81%D1%82%D1%80%D1%96%D0%BB+OR+%D0%9F%D0%9F%D0%9E+OR+%D0%94%D0%A1%D0%9D%D0%A1+OR+%D0%9E%D0%92%D0%90+OR+%D0%B2%D0%B8%D0%B1%D1%83%D1%85)+when:2d&hl=uk&gl=UA&ceid=UA:uk"
+      - name: "Полтаваобленерго, світло, тепло, вода"
+        url: "https://news.google.com/rss/search?q=(%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+OR+%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D1%89%D0%B8%D0%BD%D0%B0)+(%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0%D0%BE%D0%B1%D0%BB%D0%B5%D0%BD%D0%B5%D1%80%D0%B3%D0%BE+OR+%D0%B3%D1%80%D0%B0%D1%84%D1%96%D0%BA%D0%B8+OR+%D1%81%D0%B2%D1%96%D1%82%D0%BB%D0%BE+OR+%D0%B2%D0%BE%D0%B4%D0%BE%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB+OR+%D0%BE%D0%BF%D0%B0%D0%BB%D0%B5%D0%BD%D0%BD%D1%8F)+when:2d&hl=uk&gl=UA&ceid=UA:uk"
+
+  - id: city_authority_and_infra
+    name: "Міська влада, дороги, транспорт, інфраструктура"
+    sources:
+      - name: "Полтавська міськрада, бюджет, транспорт, дороги"
+        url: "https://news.google.com/rss/search?q=(%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+OR+%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D1%89%D0%B8%D0%BD%D0%B0)+(%D0%BC%D1%96%D1%81%D1%8C%D0%BA%D1%80%D0%B0%D0%B4%D0%B0+OR+%D0%B1%D1%8E%D0%B4%D0%B6%D0%B5%D1%82+OR+%D1%82%D1%80%D0%B0%D0%BD%D1%81%D0%BF%D0%BE%D1%80%D1%82+OR+%D1%80%D0%B5%D0%BC%D0%BE%D0%BD%D1%82+OR+%D0%B4%D0%BE%D1%80%D0%BE%D0%B3%D0%B8)+when:2d&hl=uk&gl=UA&ceid=UA:uk"
+
+  - id: economy_and_society
+    name: "Економіка, бізнес, освіта, медицина та суспільство"
+    sources:
+      - name: "Економіка, освіта, медицина, культура Полтавщини"
+        url: "https://news.google.com/rss/search?q=(%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D0%B0+OR+%D0%9F%D0%BE%D0%BB%D1%82%D0%B0%D0%B2%D1%89%D0%B8%D0%BD%D0%B0)+(%D0%B1%D1%96%D0%B7%D0%BD%D0%B5%D1%81+OR+%D0%B5%D0%BA%D0%BE%D0%BD%D0%BE%D0%BC%D1%96%D0%BA%D0%B0+OR+%D0%BE%D1%81%D0%B2%D1%96%D1%82%D0%B0+OR+%D0%BC%D0%B5%D0%B4%D0%B8%D1%86%D0%B8%D0%BD%D0%B0+OR+%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D1%83%D1%80%D0%B0)+when:2d&hl=uk&gl=UA&ceid=UA:uk"
