@@ -1,0 +1,61 @@
+name: Daily Poltava & Oblast News Digest
+
+on:
+  schedule:
+    # Щодня о 08:00 UTC (10:00 за київським зимовим часом / 11:00 за літнім)
+    - cron: '0 8 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Тільки сформувати прев’ю (без відправки на пошту/в Telegram)'
+        required: false
+        default: false
+        type: boolean
+      max_age_hours:
+        description: 'За скільки останніх годин брати новини'
+        required: false
+        default: '30'
+        type: string
+
+jobs:
+  send-poltava-digest:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Poltava & Oblast News Digest Bot
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+          GOOGLE_GENAI_USE_VERTEXAI: ${{ secrets.GOOGLE_GENAI_USE_VERTEXAI }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          python -m src.poltava_digest --max-age-hours "${{ inputs.max_age_hours || '30' }}"
+
+      - name: Upload Poltava digest preview artifact
+        if: ${{ inputs.dry_run == true }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: poltava-digest-preview
+          path: output/poltava/
+          retention-days: 7
