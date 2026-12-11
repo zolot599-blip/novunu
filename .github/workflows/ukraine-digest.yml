@@ -1,0 +1,61 @@
+name: Daily Ukraine Perspectives & Markets Digest
+
+on:
+  schedule:
+    # Щодня о 07:00 UTC (09:00 за київським зимовим часом / 10:00 за літнім)
+    - cron: '0 7 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Тільки сформувати прев’ю (без відправки на пошту/в Telegram)'
+        required: false
+        default: false
+        type: boolean
+      max_age_hours:
+        description: 'За скільки останніх годин брати новини'
+        required: false
+        default: '48'
+        type: string
+
+jobs:
+  send-ukraine-digest:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Ukraine Perspectives & Markets Digest Bot
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
+          GOOGLE_GENAI_USE_VERTEXAI: ${{ secrets.GOOGLE_GENAI_USE_VERTEXAI }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          python -m src.ukraine_digest --max-age-hours "${{ inputs.max_age_hours || '48' }}"
+
+      - name: Upload Ukraine digest preview artifact
+        if: ${{ inputs.dry_run == true }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ukraine-digest-preview
+          path: output/ukraine/
+          retention-days: 7
