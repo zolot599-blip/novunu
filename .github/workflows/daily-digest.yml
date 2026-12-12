@@ -2,8 +2,8 @@ name: Daily World News Digest
 
 on:
   schedule:
-    # Щодня о 06:00 UTC (08:00 за київським зимовим часом / 09:00 за літнім)
-    - cron: '0 6 * * *'
+    # Щодня о 05:53 UTC (~07:53–08:00 за київським зимовим часом; не в :00, щоб уникнути черг GitHub)
+    - cron: '53 5 * * *'
   workflow_dispatch:
     inputs:
       dry_run:

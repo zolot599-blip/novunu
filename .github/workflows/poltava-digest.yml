@@ -2,8 +2,8 @@ name: Daily Poltava & Oblast News Digest
 
 on:
   schedule:
-    # Щодня о 08:00 UTC (10:00 за київським зимовим часом / 11:00 за літнім)
-    - cron: '0 8 * * *'
+    # Щодня о 07:53 UTC (~09:53–10:00 за київським зимовим часом; не в :00, щоб уникнути черг GitHub)
+    - cron: '53 7 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
