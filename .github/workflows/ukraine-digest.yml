@@ -1,9 +1,7 @@
 name: Daily Ukraine Perspectives & Markets Digest
 
 on:
-  schedule:
-    # Щодня о 06:53 UTC (~08:53–09:00 за київським зимовим часом; не в :00, щоб уникнути черг GitHub)
-    - cron: '53 6 * * *'
+  # Запускається щодня о 09:00 Europe/Kyiv через cron-job.org (ручний запуск також доступний)
   workflow_dispatch:
     inputs:
       dry_run:
